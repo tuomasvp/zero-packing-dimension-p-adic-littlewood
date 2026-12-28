@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use or reference this manuscript or verification suite, please cite it as below."
+title: "Zero Packing Dimension for Exceptional Slopes in the Fully Inhomogeneous p-Adic Littlewood Problem"
+authors:
+  - family-names: "Peronvuo"
+    given-names: "Tuomas"
+    affiliation: "Independent Researcher"
+date-released: "2026-12-28"
+version: "1.0.0"
+keywords:
+  - "p-adic Littlewood conjecture"
+  - "homogeneous dynamics"
+  - "measure rigidity"
+  - "packing dimension"
+  - "solenoid equidistribution"
+license: "CC-BY-4.0"

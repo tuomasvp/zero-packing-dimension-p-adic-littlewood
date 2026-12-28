@@ -1,0 +1,10 @@
+p=2 modulus=32 upper=47 B=1 cells=18464 minimum=1 ratio=96
+p=3 modulus=27 upper=100 B=1 cells=15579 minimum=1 ratio=303
+p=5 modulus=125 upper=251 B=1 cells=72125 minimum=1 ratio=1260
+Open circle cover p=2, residues=32, sweep advances=207, minimum positive overlap or excess=183/72125.
+Open circle cover p=3, residues=27, sweep advances=219, minimum positive overlap or excess=1213/574115.
+Open circle cover p=5, residues=125, sweep advances=605, minimum positive overlap or excess=463/103283.
+Two-place digit conjugacies 1392
+Conditional-future shears and backward contraction identities 672
+Product cancellations 2025 and residue-restricted replacements 300
+Height comparisons 2964, deep cases 1896, actual descents 813, narrow-direction cases 1659.

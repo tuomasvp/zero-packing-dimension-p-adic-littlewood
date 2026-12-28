@@ -1,0 +1,670 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsfonts,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[top=24mm,bottom=25mm,left=25mm,right=25mm,headheight=14pt,footskip=24pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Zero Packing Dimension for Exceptional Slopes in the Fully Inhomogeneous p-Adic Littlewood Problem},pdfauthor={Tuomas Peronvuo}}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\II}{\mathrm I}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Cl}{\overline{Y}}
+\newcommand{\ol}{\overline}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\du}{\,\mathrm du}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\restr}{\,\big|\,}
+\newcommand{\nn}[1]{\left\lfloor b^n #1\right\rfloor}
+\newcommand{\pf}{\mathcal B}
+\newcommand{\q}[2]{[#1]_{#2}}
+\newcommand{\FO}{\mathsf F}
+\newcommand{\Ent}{h_{\rm j}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\Qp}{\mathbb Q_p}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\Lmad}{\mathbf{LMad}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vp}{v_p}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Pp}{\mathbb P^1(\Qp)}
+\newcommand{\ZP}{\mathbb Z[1/p]}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Bdim}{\overline{\dim}_{\rm B}}
+\newcommand{\sL}{\mathrm{SL}_2}
+\newcommand{\sU}{\mathrm{U}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\lam}{\lambda}
+\newcommand{\mb}{m_X}
+\newcommand{\sH}{\mathsf H}
+\newcommand{\ssig}{\mathsf S}
+
+\title[Zero Packing Dimension for \texorpdfstring{$p$}{p}-Adic Littlewood Exceptions]{Zero Packing Dimension for Exceptional Slopes in the Fully Inhomogeneous \texorpdfstring{$p$}{p}-Adic Littlewood Problem}
+\author{Tuomas Peronvuo}
+\address{Independent Researcher}
+\date{December 28, 2026}
+\subjclass[2020]{37A17, 11J13, 11J61, 28A80}
+\keywords{$p$-adic Littlewood conjecture, homogeneous dynamics, measure rigidity, packing dimension, solenoid equidistribution}
+
+\begin{document}
+
+\begin{abstract}
+Fix a prime $p$. We prove that the set $E_p$ of real slopes $\alpha\in\TT$ admitting even one exceptional pair of real and $p$-adic shifts $(\delta,\kappa)\in\TT\times\Zp$ for the fully inhomogeneous $p$-adic Littlewood problem lies in a countable union of compact $p^2$-forward-invariant sets of upper box dimension zero, and therefore has packing and Hausdorff dimension zero (and likewise for $\bigcup_p E_p$). Outside this cover, at every fixed accuracy $\epsilon>0$ a common denominator interval $[p^k,Rp^k]$ succeeds uniformly for all shifts at arbitrarily large scales, and every slope of positive base-$p$ word entropy achieves positive upper Banach density of good scales. The proof establishes an averaged equidistribution theorem on $\sL(\R)\times\sL(\Qp)/\sL(\ZP)$ for lifted positive-entropy digit processes using Einsiedler--Kleinbock measure rigidity, isolating dependence on Aka, Gorodnik, Vishe, and Yifrach (\arx{2609.26137}) to the existence of a single all-shifts irrational slope---which is replaced at accuracy $1/10$ for $p\in\{2,3,5\}$ by a short explicit finite certificate.
+\end{abstract}
+
+\maketitle
+
+\section{The exception set}
+Write $\TT=\R/\Z$ and use $\|\cdot\|$ for distance to the nearest integer.
+All denominators are signed integers. For $\alpha,\delta\in\TT$,
+$\kappa\in\Zp$ set
+\[
+ f_\alpha(q;\delta,\kappa)=|q|\,\|q\alpha+\delta\|\,|q+\kappa|_p.
+\]
+Let $E_p$ be the set of $\alpha$ for which
+$\liminf_{|q|\to\infty} f_\alpha(q;\delta,\kappa)>0$ for at least one
+$(\delta,\kappa)$. For $R\ge2$ an integer write
+\[
+ V_{p,R}(\alpha,k)=
+ \max_{\delta\in\TT,\ \kappa\in\Zp}\ 
+ \min_{p^k\le |q|\le Rp^k} f_\alpha(q;\delta,\kappa).
+\]
+
+\begin{theorem}\label{main}
+For each prime $p$ and $\epsilon>0$ there is a finite integer
+$R=R(p,\epsilon)$ with the following property. For each integer $K\ge0$,
+\[
+ \{\alpha\in\TT: V_{p,R}(\alpha,k)\ge\epsilon
+                         \text{ for all } k\ge K\}
+\]
+is contained in a compact forward-invariant set for multiplication by
+$p^2$ of upper box dimension zero. Consequently $E_p$ has packing and
+Hausdorff dimension zero. This conclusion also holds for the union of
+$E_p$ over all primes.
+\end{theorem}
+
+The scale $k$ must work for every target, and the choice of $q$ inside
+the interval can depend on the target. Section~\ref{exact} gives explicit ratios at one accuracy for three
+primes. The general proof is nonquantitative. In particular the assertions concern absolute values of
+denominators and do not prescribe a sign.
+
+\begin{corollary}\label{word}
+Let $P_\alpha(n)$ count the different length-$n$ blocks occurring anywhere
+in the base-$p$ fractional digits of $\alpha$. If
+$\limsup_n n^{-1}\log P_\alpha(n)>0$, then for every $\epsilon>0$ there
+are arbitrarily large $k$ with $V_{p,R(p,\epsilon)}(\alpha,k)<\epsilon$.
+\end{corollary}
+\begin{proof}
+A compact forward-invariant set for multiplication by $p^2$ of upper
+box dimension zero meets $\exp(o(n))$ grid cells of length $p^{-n}$.
+All even starting positions yield at most this many blocks. Odd starting
+positions are covered using the Lipschitz image under multiplication
+by $p$. Endpoint conventions cost at most a constant factor.
+\end{proof}
+
+For fixed $\epsilon$ and $K$, the weaker set where a single pair
+$(\delta,\kappa)$ has $f_\alpha(q;\delta,\kappa)\ge\epsilon$ for every
+$|q|\ge p^K$ is included in the displayed set in Theorem~\ref{main}.
+Taking countably many thresholds gives the assertion about $E_p$, since
+packing dimension is countably stable and bounded by upper box dimension.
+This is sharp as a dimension bound. If $\alpha$ is rational, choose
+$\delta$ outside the finite set of residues $-q\alpha$ and take
+$\kappa=0$. The distance factor is bounded away from zero and
+$|q||q|_p\ge1$. Thus $E_p$ itself is dense and has upper box dimension
+one. The compact cover is important.
+
+\paragraph{Previously known inputs.}
+Einsiedler and Kleinbock~\cite{EK} obtain zero-dimensional exceptions
+for the homogeneous problem. Their Corollary 3.2 supplies the measure
+rigidity input below. Aka, Gorodnik, Vishe and Yifrach~\cite{AGVY} prove
+the fully inhomogeneous assertion for almost every slope and for every
+quadratic irrational. We use only the existence of one irrational slope
+with that property. We give the transfer from a single slope to compact
+sets of upper box dimension zero in detail. Thus the dependence on the
+recent preprint is isolated in a single existence statement. The
+dynamical theorem in Section~\ref{rig} is independent of that preprint.
+See also Chow and Jones~\cite{CJ} for metric results in the mixed setting.
+
+\section{A compact family of all translated lattices}\label{grids}
+Set
+\[
+ G=\sL(\R)\times\sL(\Qp),\qquad \Gamma=\sL(\ZP),\qquad X=G/\Gamma ,
+\]
+where the embedding of $\Gamma$ is diagonal. Write $m_X$ for Haar
+probability. For $x=g\Gamma$ write $\Lambda_x=g(\ZP)^2$, with the module
+embedded diagonally in $\R^2\times\Qp^2$. Each translate $\Lambda_x+v$
+is called a grid over $x$. The translations are parametrized by the
+compact quotient $(\R^2\times\Qp^2)/\Lambda_x$. Indeed in the standard
+module one first removes the $p$-adic fractional parts, then reduces the
+real coordinates modulo one. A compact set of representatives is
+$[0,1]^2\times\Zp^2$. Use the matrices
+\[
+ L_x=\mat{1}{0}{x}{1},\quad W=\mat{0}{1}{-1}{0},\quad
+ a_t=(\diag(e^{-t},e^t),I),\quad h_n=(I,\diag(p^n,p^{-n})).
+\]
+The point
+\[
+ \rho(x,z)=(L_{-x},WL_z)\Gamma,\qquad x\in\R,\quad z\in\Zp,
+\]
+satisfies $\rho(x-j,z+j)=\rho(x,z)$ for all $j\in\Z$.
+Set $b=p^2$, $s=\log p$ and $D=a_s h_1$. Right multiplication by the
+inverse of the diagonal copy of $\diag(p^{-1},p)$ gives
+\begin{equation}\label{D}
+ D\rho(x,z)=\rho(bx,bz).
+\end{equation}
+In fact $W^{-1}\diag(p,p^{-1})W=\diag(p^{-1},p)$, and conjugation by
+this last matrix multiplies the lower entry of $L_x$ by $b$.
+
+\begin{lemma}\label{target}
+Given $\epsilon>0$ there are a nonempty open set $U\subset X$ and a
+constant $C>1$ such that every grid above every $x\in U$ contains a
+vector $(v_1,v_2;v_3,v_4)$ satisfying
+\begin{equation}\label{good}
+ 1<|v_1|<C,\qquad v_3,v_4\in\Zp,\qquad
+ |v_1v_2|\,|v_4|_p<\epsilon .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose one irrational $\alpha_0$ for which the liminf is zero for all
+shifts, by~\cite[Theorem 1.1]{AGVY}. Take $x_0=\rho(\alpha_0,0)$.
+Every grid above $x_0$ can be represented as
+\[
+ (q+u,\ r-\alpha_0 q+v;\ r+w,\ -q+y),\qquad q,r\in\ZP ,
+\]
+for fixed $u,v\in\R$, $w,y\in\Zp$. The integral $p$-adic translation
+coordinates are obtained by changing representatives using $W(\ZP)^2$.
+Restrict to ordinary integers $q,r$. Apply the assumed property at shifts
+$-v,-y$ and choose $r$ nearest to $\alpha_0q-v$. Along arbitrarily large
+$|q|$ the product in~\eqref{good} tends to zero, since
+$|q+u|/|q|\to1$.
+
+For each grid we have now found a witness with $|v_1|>1$ and a finite
+strict upper bound on $|v_1|$. The inequalities are open, including
+$p$-integrality since $\Zp$ is open in $\Qp$. More explicitly, for a
+representative $g$ near $g_0$ and translation $g w'$ with $w'$ in the
+fixed compact representative set above, a given witness has the form
+$g(d+w')$ with fixed $d\in(\ZP)^2$. It persists in a product
+neighbourhood of $(g_0,w')$. A finite subcover in $w'$ gives a common
+neighbourhood of $g_0$ and a common $C$. Project to $X$.
+\end{proof}
+
+\begin{lemma}\label{window}
+If $a_t h_n\rho(\alpha,0)\in U$ for $n\ge0,\ t\ge0$, then with
+$k=\lfloor n+t/s\rfloor$ and $R=\lceil pC\rceil$,
+$V_{p,R}(\alpha,k)<\epsilon$.
+\end{lemma}
+\begin{proof}
+For arbitrary shifts use the grid
+\[
+ (q,\ r-\alpha q-\delta;\ r,\ -q-\kappa),\qquad q,r\in\ZP .
+\]
+Act on the real pair by $p^{-n}\diag(e^{-t},e^t)$ and on the $p$-adic
+pair by $\diag(1,p^{-2n})$. This gives a grid over $a_t h_n\rho(\alpha,0)$.
+Indeed the two actions together are $a_t h_n$ times the common scalar
+$p^{-n}$, and that scalar preserves the diagonal module as a set. It
+also scales the translation, which is allowed since the target property
+holds in \emph{every} grid. The resulting vector is
+\[
+ \left(p^{-n}e^{-t}q,\ p^{-n}e^t(r-\alpha q-\delta);
+             \ r,\ -p^{-2n}(q+\kappa)\right).
+\]
+For the witness from Lemma~\ref{target}, $p$-integrality forces $r,q$
+to belong to $\ZP\cap\Zp=\Z$. The product of the two real scale factors
+cancels $|p^{-2n}|_p$. Hence $f_\alpha(q;\delta,\kappa)<\epsilon$ and
+$p^k\le p^ne^t<|q|<Cp^ne^t\le Rp^k$. The maximum is attained since
+the space of shifts is compact and the minimum is over a finite set of
+continuous functions. This gives the strict inequality uniformly.
+\end{proof}
+
+\section{An averaged equidistribution theorem}\label{rig}
+Let $\Omega=\{0,\dots,b-1\}^{\Z}$, with left shift $\sigma$. For
+$\omega\in\Omega$ define
+\[
+ x(\omega)=\sum_{j\ge1}\omega_j b^{-j},\qquad
+ z(\omega)=\sum_{j\ge0}\omega_{-j} b^j\in\Zp,\qquad
+ \pi(\omega)=\rho(x(\omega),z(\omega)).
+\]
+Here the second sum converges in the $p$-adic metric. Both coordinates
+are continuous with the real one valued in $[0,1]$. By~\eqref{D},
+$\pi\sigma=D\pi$ because the next digit is subtracted from $bx$
+and added to $bz$.
+
+\begin{theorem}\label{aver}
+For every shift-invariant ergodic probability $\mu$ on $\Omega$ with
+positive entropy, if $\lambda=\pi_*\mu$ then
+\[
+ \frac1T\int_0^T (a_t)_*\lambda\,\dd t
+        \ \longrightarrow\ m_X\qquad (T\to\infty).
+\]
+\end{theorem}
+
+This is an assertion about averages of translated measures. We need no
+pointwise genericity claim. Compare the averaged equidistribution results
+of Shi~\cite{Shi}, and the treatment of escape for translated geodesic
+measures by Aka and Gonen Cohen~\cite{AGC}. Here the starting law is a
+two-sided digit process. We prove tightness and the source of positive
+entropy explicitly.
+
+\subsection{Two possible futures}
+Write $\mathcal F_i$ for the digits with indices $\le i$ and $\theta$
+for the random conditional distribution of $x(\omega)$ given
+$\mathcal F_0$. Then $\theta$ is nonatomic almost surely.
+Indeed the conditional probability of the realized length-$m$ future
+word is the product of the successive conditional digit probabilities.
+The negative logarithm divided by $m$ converges almost surely to the
+entropy by the ergodic theorem and the one-symbol conditional entropy
+formula. Thus for almost every past, almost every future has conditional
+mass zero. There are at most two codings per real value. In particular
+\begin{equation}\label{conc}
+ \omega_*(d):=\mathbb E_\mu\sup_{u\in\R}\theta([u-d,u+d])
+       \longrightarrow0\quad(d\downarrow0).
+\end{equation}
+This follows by compactness and bounded convergence. One may use
+rational centres with doubled radii for a measurable majorant.
+By stationarity the same estimate holds for $x(\sigma^i\omega)$ given
+$\mathcal F_i$, uniformly in $i$.
+
+\subsection{Controlling the shortest vector}
+For a given real coordinate $x=x(\omega)$ put
+\[
+ \Lambda_i^\infty=\diag(p^{-i},p^i)L_{-x}\Z^2,\qquad
+ H_i=\max(0,-\log\lambda_1(\Lambda_i^\infty)),
+\]
+where $\lambda_1$ is Euclidean shortest length. We have $H_0=0$ and
+$|H_{i+j}-H_i|\le js$ for $i,j\ge0$. When $H_i\ge\log4$ the shortest
+vector is unique up to sign by the determinant bound. Call its line
+nearly horizontal if $|v_2|\le d|v_1|$, $0<d<1$.
+
+\begin{lemma}\label{horizontal}
+At each $i\ge0$ the probability of $H_i\ge\log4$ with a nearly
+horizontal shortest line is at most $\omega_*(d)$.
+\end{lemma}
+\begin{proof}
+A vector of that kind has the form
+$(p^{-i}q,p^i(r-qx))^{\mathsf T}$ with
+$1\le |q|\le p^i/4$ and $|x-r/q|\le d b^{-i}$.
+Given $\mathcal F_i$, the value of $x$ lies in a specified interval
+of length $b^{-i}$ and its rescaled remainder is $x(\sigma^i\omega)$.
+There is at most one eligible rational in the interval enlarged by
+$d b^{-i}$ on each side. Indeed distinct rationals with the stated
+denominators are separated by at least $16 b^{-i}$. Apply~\eqref{conc}
+to the resulting interval in the rescaled remainder.
+\end{proof}
+
+\begin{proposition}\label{tight}
+The discrete averages $N^{-1}\sum_{i=0}^{N-1}(a_{is})_*\lambda$ are
+uniformly tight on $X$.
+\end{proposition}
+\begin{proof}
+Choose $J\ge1$ so large that
+$p^J d/\sqrt{1+d^2}\ge p^{J/2}$ and put $B=2Js+\log4$.
+For $F_i=(H_i-B)_+$ we claim
+\begin{equation}\label{drift}
+ F_{i+J}-F_i\le
+ \tfrac32 Js\,{\bf1}_{\{H_i\ge\log4,\ \mathrm{near\ horizontal}\}}
+ -\tfrac12 Js\,{\bf1}_{\{H_i>B+Js\}}.
+\end{equation}
+For $H_i\le B-Js$ the left side is zero. Above that threshold the
+shortest vector at $i$ has length $<1/4$ even after applying the
+next $J$ steps, since its initial length is $<e^{-Js}/4$.
+It remains primitive and shortest, as an independent vector cannot
+also have length below one. Unless nearly horizontal, it grows by at
+least $p^J d/\sqrt{1+d^2}$. Therefore $F_i$ cannot increase in that
+case and drops by at least $Js/2$ if $H_i>B+Js$. In the nearly
+horizontal case the increase is at most $Js$. This proves~\eqref{drift}.
+
+Summing in $i$ from $0$ to $N-1$ gives a nonnegative left side, since
+the first $J$ values of $F_i$ are zero. Lemma~\ref{horizontal} yields
+\[
+ \frac1N\sum_{i=0}^{N-1}\mu\{H_i>B+Js\}\le 3\omega_*(d).
+\]
+This can be made arbitrarily small by first choosing $d$ small and
+then fixing $J$. To pass to $X$, observe that the $p$-component of
+our representatives lies in $\sL(\Zp)$. On the complementary height
+range, Mahler compactness in $\sL(\R)/\sL(\Z)$ allows the real matrices
+to be moved into a fixed compact set by right multiplication by
+elements of $\sL(\Z)$. The same multipliers preserve the compact
+$p$-component. This gives the required compact set in $X$.
+\end{proof}
+
+\subsection{An entropy test}
+We include a short proof to specify exactly how the two futures are
+used. The coupling in this argument need not be invariant.
+
+\begin{lemma}\label{pair}
+Let $T$ be an invertible probability-preserving homeomorphism of a
+separable metric space with Borel probability $\nu$. Suppose a coupling
+of $\nu$ with itself gives probability one to
+\[
+ y\ne y',\qquad \dist(T^{-j}y,T^{-j}y')\le C e^{-cj}
+ \quad(j\ge0)
+\]
+for some fixed $C,c>0$. Then $h_\nu(T)>0$. The same conclusion holds
+after restricting to any $T$-invariant measurable set of positive mass
+and normalizing.
+\end{lemma}
+\begin{proof}
+First, the two points have the same membership in any given invariant
+set almost surely. Approximate its indicator in $L^1(\nu)$ by a bounded
+Lipschitz function, apply that function at time $-j$, and use equality
+of the two marginals and exponential closeness. Let $j$ go to infinity
+and the approximation error go to zero. Thus restriction to such a set
+gives a coupling of the normalized restriction with itself.
+
+Suppose the entropy is zero. For a centre $z$ from a countable dense
+set, almost every radius $r>0$ satisfies
+\[
+ \sum_{j\ge1}\nu\{y:|\dist(y,z)-r|\le C e^{-cj}\}<\infty
+\]
+by integration over $r$. Choose countably many such balls separating
+points. For each ball the binary membership names of a coupled pair
+coincide at all sufficiently negative times by Borel--Cantelli.
+For a zero entropy stationary binary process the present is a measurable
+function of its entire strict past, by the entropy formula. This applies
+simultaneously at every integer time on a set of full measure for each
+marginal. Induction from the common past gives equal present membership
+in every ball. The points coincide, a contradiction.
+\end{proof}
+
+\subsection{Passing to the limit}
+Let $\lambda_0$ be any subsequential limit of the discrete averages,
+which are tight by Proposition~\ref{tight}. It is invariant under
+$a_s$ and $D$, the latter since the original law is $D$-invariant and
+the two actions commute. Hence $\lambda_0$ is invariant under $h_1$.
+A corresponding continuous average limit is
+\begin{equation}\label{avg}
+ \nu=\frac1s\int_0^s(a_t)_*\lambda_0\,\dd t .
+\end{equation}
+Indeed split the interval into pieces of length $s$, with negligible
+remainder. This $\nu$ is invariant under the entire
+$\R\times\Z$ action $(t,n)\mapsto a_t h_n$.
+
+For each $i$, draw two digit configurations conditionally independently
+given their common past through $i$. Their $z$ coordinates coincide.
+The points $y=a_{is}\pi(\omega)$ and $y'=a_{is}\pi(\omega')$ satisfy
+\begin{equation}\label{coupling}
+ y'=(L_\tau,I)y,\qquad
+ \tau=x(\sigma^i\omega)-x(\sigma^i\omega') .
+\end{equation}
+In fact the difference of the initial real parameters is $b^{-i}$
+times this difference, and conjugation by $a_{is}$ multiplies the
+lower entry by $b^i$. The law of $\tau$ on $[-1,1]$ is independent of
+$i$ and has no atom at zero by the conditional nonatomicity above.
+Average the laws of $(y,\tau)$ and pass to a further subsequence.
+The first marginal is $\lambda_0$, and the second is the same fixed
+law. By continuity~\eqref{coupling} still gives the other marginal
+$\lambda_0$. The real unipotent acts freely on $X$. An element of
+a conjugate of $\Gamma$ with identity $p$-component is the identity.
+
+Apply a common $a_t$ with $t$ uniform on $[0,s]$ to this pair. The
+result is a coupling of $\nu$ with itself supported on distinct points
+differing by a real lower unipotent of parameter at most $p^2$ in
+magnitude. Under $a_{-j}$ the parameter shrinks by $e^{-2j}$. In the
+quotient metric induced by a right-invariant group metric, Riemannian
+on the real factor, the resulting distance is at most $C_pe^{-2j}$
+uniformly in the points. Thus Lemma~\ref{pair} applies with $T=a_1$.
+
+By Einsiedler--Kleinbock~\cite[Corollary 3.2]{EK}, every ergodic
+component for this $\R\times\Z$ action having positive $a_1$ entropy
+is Haar probability. If the zero-entropy components had positive total
+weight, their union in the ergodic decomposition would give an invariant
+restriction of positive mass with zero $a_1$ entropy, by the integral
+formula for entropy. This contradicts Lemma~\ref{pair}. Thus
+$\nu=m_X$. Every subsequential limit in~\eqref{avg} is the same, which
+proves Theorem~\ref{aver}.
+
+\section{Excluding a common target}
+\begin{proposition}\label{avoid}
+For any nonempty open $U\subset X$ and $T_0\ge0$, the set
+\[
+ \mathcal Z(U,T_0)=
+ \{\omega\in\Omega:\ a_t h_n\pi(\omega)\notin U
+             \ \text{for every }t\ge T_0,\ n\in\Z_{\ge0}\}
+\]
+is compact, forward shift-invariant and has topological entropy zero.
+Its projection onto the real future modulo one is compact, forward
+invariant for multiplication by $p^2$, and has upper box dimension zero.
+\end{proposition}
+\begin{proof}
+Closedness follows by continuity. Forward invariance follows from
+$\pi\sigma=D\pi$ since applying $D$ increases $t$ by $s$ and $n$ by one.
+If $\mathcal Z(U,T_0)$ had positive entropy, the variational principle
+and ergodic decomposition would give an ergodic invariant probability
+of positive entropy supported there. Theorem~\ref{aver} gives convergence
+to Haar for its lifted real diagonal averages. Taking $n=0$ shows that
+all times $t\ge T_0$ miss $U$, impossible since Haar has full support.
+
+For clarity, if the number of length-$m$ words in future positions
+$1,\dots,m$ were exponential along a subsequence, choosing one point
+for each such word would give an exponentially large separated set
+for the first $m$ forward iterates in the shift metric. Hence the
+number is $\exp(o(m))$ when the set is nonempty. The projection is
+covered by this many intervals of length $b^{-m}$. It is compact and
+forward invariant by the defining digit formula.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use Lemmas~\ref{target} and~\ref{window} and put $T_0=Ks$. Represent
+$\alpha\in[0,1)$ by its base-$b$ digits with all past digits zero.
+This gives $\pi(\omega)=\rho(\alpha,0)$. If every displayed window with
+$k\ge K$ fails at tolerance $\epsilon$, the sequence must belong to
+$\mathcal Z(U,T_0)$ since $\lfloor n+t/s\rfloor\ge K$ for all the
+tested times. Proposition~\ref{avoid} gives the asserted compact cover.
+The dimension conclusions follow as explained after Corollary~\ref{word}.
+\end{proof}
+
+\paragraph{Quantifiers and limitations.}
+For each prescribed accuracy there is one ratio $R$, valid for all
+slopes outside the indicated countable union. Intersecting conclusions
+for a sequence of accuracies tending to zero is legitimate. No bound
+on the time of the first successful interval is asserted. The interval is selected before the shifts. A denominator inside
+it may then be selected for each shift separately. A putative
+irrational counterexample of zero digit entropy is not excluded. In
+particular, this argument does not settle the unrestricted homogeneous
+$p$-adic Littlewood conjecture.
+
+\section{A further consequence for the frequency of good scales}
+A compactness argument gives a more local version for a single slope.
+For $S\subset\Z_{\ge0}$ write
+$d^*(S)=\limsup_{N\to\infty}\sup_{m\ge0}|S\cap[m,m+N)|/N$ for upper
+Banach density.
+
+\begin{theorem}\label{freq}
+Suppose $\limsup_n n^{-1}\log P_\alpha(n)>0$ in base $p$.
+For every $\epsilon>0$ there are an integer $R'$ and a set of
+$n\ge0$ of positive upper Banach density such that for every
+$\delta\in\TT$ and $\kappa\in\Zp$ some $q\in\Z$ satisfies
+\[
+ p^{2n}\le |q|\le R'p^{2n},\quad q+\kappa\in p^{2n}\Zp,\quad
+ f_\alpha(q;\delta,\kappa)<\epsilon .
+\]
+The ratio $R'$ may depend on $\alpha$ as well as $p$ and $\epsilon$.
+\end{theorem}
+\begin{proof}
+Group the base-$p$ digits into consecutive pairs, obtaining a one-sided
+base-$b$ sequence. Its orbit closure $Y$ has positive entropy. Indeed
+each word of length $2m$ in the original alphabet is determined by a
+base-$b$ word of length $m+1$ and its starting parity. Choose an ergodic
+invariant probability of positive entropy on $Y$. Its real projection
+cannot charge any of the compact invariant zero-box-dimensional sets
+from Theorem~\ref{main}. Otherwise ergodicity gives such a set full
+measure, since forward invariance implies invariance modulo null sets.
+Only $\exp(o(m))$ digit cylinders of length $m$ can meet such a set,
+including endpoint ambiguities, contradicting positive entropy.
+
+Thus almost every real projection $x$ satisfies the all-shifts conclusion.
+For some integer $J\ge2$, the open set of $x$ with
+\[
+ \max_{\delta',\kappa'}\ \min_{2\le|j|\le J}
+ f_x(j;\delta',\kappa')<\epsilon/2
+\]
+has positive projected measure. The sets increase with $J$ and cover
+all the good points by compactness of the shifts. Their preimages are
+open in $Y$. Take a cylinder of positive measure contained in this
+preimage. The original digit sequence visits this cylinder with positive
+upper Banach density. Indeed arbitrarily long prefixes of a generic
+point for this measure occur in the original sequence, and they contain
+the cylinder word at positive frequency.
+
+At such a visit $x=b^n\alpha\bmod1$. Given $\kappa$, select the ordinary
+integer $0\le r<b^n$ with $r+\kappa\in b^n\Zp$. Use the defining
+inequality for $j$ with $\delta'=r\alpha+\delta$ and
+$\kappa'=(r+\kappa)/b^n$. Put $q=b^n j+r$. Then $q+\kappa$ has the
+required divisibility, $b^n\le|q|\le(J+1)b^n$, and
+\[
+ f_\alpha(q;\delta,\kappa)
+   =\frac{|b^n j+r|}{b^n|j|}f_x(j;\delta',\kappa')
+   \le\tfrac32 f_x(j;\delta',\kappa')<\epsilon .
+\]
+This proves the claim with $R'=J+1$.
+\end{proof}
+
+
+
+\section{Explicit bounds without the one-slope input}\label{exact}
+For $\epsilon=1/10$ the following finite argument replaces the appeal
+to~\cite{AGVY} in Lemma~\ref{target}. The measure rigidity input remains
+unchanged. It gives three concrete versions of Theorem~\ref{main}.
+\begin{proposition}\label{finite}
+The following interval ratios are admissible at accuracy $1/10$.
+Here $M$ and $Q$ are auxiliary integers used in the proof.
+\[
+\begin{array}{c|r r|r|r}
+p&M&Q&R&577M\ \text{cells tested}\\ \hline
+2&32&47&96&18\,464\\
+3&27&100&303&15\,579\\
+5&125&251&1\,260&72\,125
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+Consider the rational slope $x_0=239/577$ in the grid calculation of
+Lemma~\ref{target}. After making $w,y$ integral at $p$, also arrange
+$|u|\le1/2$ by translating by an ordinary integer lattice column. This
+may change $v$ and $y$, still allowed to vary freely. We must cover
+all real shifts $\delta=-v$ modulo one and all $\kappa=-y\in\Zp$.
+For $\kappa\equiv a\bmod M$ and $2\le|q|\le Q$, we have
+$|q+\kappa|_p\le1/\gcd(q+a,M)$, since $M$ is a power of $p$.
+It suffices to cover the real circle for each $a$ by the open arcs
+\[
+ \|\delta+239q/577\|<\frac{\gcd(q+a,M)}{5(2|q|+1)} .
+\]
+Indeed, choosing $r$ nearest to $qx_0-v$ gives the strict product
+bound $1/10$ even with the factor $|q|+1/2$ in place of $|q+u|$.
+
+In units of $1/577$, set $c_q=(-239q)\bmod577$ and
+\[
+ d_{q,a}=\left\lfloor
+ \frac{577\gcd(q+a,M)-1}{5(2|q|+1)}\right\rfloor.
+\]
+The arc contains every closed unit cell with left endpoint in the
+integer range $[c_q-d_{q,a},c_q+d_{q,a})$ modulo $577$.
+The subtraction of one enforces strict inequality at both endpoints.
+Here is a complete finite check, with \texttt{gcd} from Python's
+\texttt{math} module.
+\begin{verbatim}
+for M,Q in [(32,47),(27,100),(125,251)]:
+    for a in range(M):
+        cells = set()
+        for q in range(-Q,Q+1):
+            if abs(q) < 2: continue
+            c = (-239*q) % 577
+            d = (577*gcd(q+a,M)-1)//(5*(2*abs(q)+1))
+            cells.update(j % 577 for j in range(c-d,c+d))
+        assert len(cells) == 577
+\end{verbatim}
+We have $1<|q+u|<Q+1$ throughout. The compactness argument of
+Lemma~\ref{target} applies with $C=Q+1$, giving $R=p(Q+1)$.
+The rational slope is used for this fixed accuracy only.
+\end{proof}
+
+
+\appendix
+\section{Checking the external input with signed denominators}
+We spell out a way to read the one-slope input to Lemma~\ref{target}
+directly from the grid results of~\cite{AGVY}. This also disambiguates
+the absolute values in the two-sided liminf. The appendix still uses the
+substantive grid theorem of that preprint.
+
+Choose its determinant unit $u=u_K$ from Proposition 6.1 and an
+irrational $\alpha_0\in(0,1)$ such that the lattice represented by
+$(L_{1/\alpha_0},\diag(u,1))$ has dense orbit in their component
+$X_u$. This choice is available by their Lemma 6.5. Use their
+Proposition 6.1 on the grid translated by
+$(0,\delta/\alpha_0;\,0,\kappa)$. Their acting matrices have real part
+$p^{-n}\diag(e^t,e^{-t})$ and $p$-adic part
+$\diag(v,p^{-2n}v^{-1})$ with $v$ a unit and $n\ge0$.
+The two $p$-coordinates of a witnessing vector are
+$vu a$ and $p^{-2n}v^{-1}(d+\kappa)$ for $a,d\in\ZP$.
+Integrality of both implies $a,d\in\Z$. Substituting the real
+coordinates in the nonzero product in their conclusion gives a sequence
+with
+\[
+ 0< |a|\,|a+d\alpha_0+\delta|\,|d+\kappa|_p\longrightarrow0 ,
+\]
+after multiplying by the fixed positive constant $\alpha_0$.
+Bounded $d$ cannot occur along a subsequence, since for each such $d$
+the nonzero products are bounded below as $a$ ranges over the integers.
+For $|a|\ge\alpha_0|d|/2$, use $\|d\alpha_0+\delta\|\le
+|a+d\alpha_0+\delta|$. In the other case, for large $|d|$,
+$|a+d\alpha_0+\delta|\ge\alpha_0|d|/3$, and $|a|\ge1$.
+Then $|d|\,|d+\kappa|_p$ itself tends to zero along such terms.
+Either way $f_{\alpha_0}(d;\delta,\kappa)\to0$. The choice of the
+irrational slope was independent of the grid translation.
+
+
+\section*{AI-Assistance Disclosure}
+Proof exploration, manuscript drafting, multi-role internal mathematical auditing, verification scripting, and \LaTeX{} typesetting were conducted with AI assistance (OpenAI Astra 6.3). The general theorems (Theorems~\ref{main}, \ref{aver}, and~\ref{freq}) are proved analytically without computation; the explicit accuracy-$1/10$ ratios in Proposition~\ref{finite} rely on the short finite integer check printed in Section~\ref{exact} and independently verified in the accompanying archive. Independent human peer review and formal historical priority remain unestablished.
+
+\begin{thebibliography}{9}
+\bibitem{AGVY} M. Aka, A. Gorodnik, P. Vishe and Y. Yifrach.
+\emph{The Fully Inhomogeneous $p$-Adic Littlewood Conjecture}.
+\arx{2609.26137}, Theorem 1.1. We use only existence of an irrational
+slope with the stated all-shifts property, with $|q|$ as height in
+the two-sided conclusion. See also the positive product in the proof of
+the $p$-adic correspondence in their Section 3.
+\bibitem{EK} M. Einsiedler and D. Kleinbock.
+\emph{Measure rigidity and $p$-adic Littlewood-type problems}.
+\arx{math/0506514}, especially (1.5), (1.6), Corollary 3.2 and (3.2).
+\bibitem{CJ} S. Chow and O. Jones.
+\emph{A note on the $p$-adic inhomogeneous Littlewood conjecture}.
+\arx{2610.15809}.
+\bibitem{Shi} R. Shi. \emph{Convergence of measures under diagonal
+actions on homogeneous spaces}. \arx{1103.1244}.
+\bibitem{AGC} M. Aka and S. Gonen Cohen. \emph{Equidistribution of
+Hecke neighbours and continued fraction patterns}. \arx{2611.15558}.
+\end{thebibliography}
+\end{document}
+
